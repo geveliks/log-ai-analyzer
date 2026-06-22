@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "ERROR": 3,
+    "WARNING": 1,
+    "INFO": 2
+  },
+  "analysis": {
+    "summary": "Multiple network protocol failures detected: OSPF adjacency loss (x2), BGP session reset (x1), and interface Gig0/1 down (x1). Connection restored and config loaded indicate partial recovery.",
+    "root_cause": "Primary cause points to a transient interface/link instability on Gig0/1 causing OSPF adjacency and BGP session failures as downstream effects.",
+    "impact": "3 ERROR events and 1 WARNING triggered backup/corrective actions (connection restored), indicating potential service disruption or failover events. BGP reset suggests external peer impact.",
+    "severity": "HIGH",
+    "recommendations": [
+      "Investigate physical interface Gig0/1 for flapping, CRC errors, or duplex mismatches",
+      "Analyze BGP session logs for adjacency hold timer violations or MD5 authentication issues",
+      "Correlate OSPF dead-interval timers and LSA retransmission counters",
+      "Verify hardware (SFP/transceiver) health and link negotiation settings",
+      "Implement interface dampening to suppress flapping events",
+      "Review pre/post-change config audit for accidental OSPF cost or BGP route policy changes"
+    ]
+  }
+}
