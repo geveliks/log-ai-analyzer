@@ -1,22 +1,7 @@
 import sys
-from collections import Counter
-
-def read_log_file(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return f.readlines()
-
-def count_severity(lines):
-    counter = Counter()
-
-    for line in lines:
-        if line.startswith("ERROR"):
-            counter["ERROR"] += 1
-        elif line.startswith("WARNING"):
-            counter["WARNING"] += 1
-        elif line.startswith("INFO"):
-            counter["INFO"] += 1
-
-    return counter
+from parser import read_log_file
+from stats import count_severity
+from ai.analyzer_ai import run_ai_analysis
 
 def print_report(counter):
     print("===== LOG ANALYSIS =====\n")
@@ -27,7 +12,7 @@ def print_report(counter):
 def main():
     if len(sys.argv) < 2:
         print("Usage: python analyzer.py <log_file>")
-        sys.exit(1)
+        return
 
     path = sys.argv[1]
 
@@ -35,6 +20,10 @@ def main():
     stats = count_severity(lines)
 
     print_report(stats)
+
+    print("\n===== AI ANALYSIS =====\n")
+    ai_result = run_ai_analysis(lines, stats)
+    print(ai_result)
 
 if __name__ == "__main__":
     main()
